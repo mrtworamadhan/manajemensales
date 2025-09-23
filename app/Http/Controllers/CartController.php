@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Auth; // <-- Tambahkan ini
 use Illuminate\Support\Str;
 use App\Models\Product;
 use Illuminate\Http\Request;
+use Filament\Notifications\Notification;
 use Cart;
 
 class CartController extends Controller
@@ -112,6 +113,11 @@ class CartController extends Controller
 
         // 3. Kosongkan keranjang belanja
         Cart::clear();
+
+        $recipient = auth()->user();
+        Notification::make()
+            ->title('Saved successfully')
+            ->sendToDatabase($recipient);
 
         // 4. Redirect ke halaman histori dengan pesan sukses
         // (Nanti kita akan buat halaman histori)

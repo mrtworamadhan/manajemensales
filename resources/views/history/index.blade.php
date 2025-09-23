@@ -15,7 +15,7 @@
                     <p class="text-sm text-gray-500">{{ $order->created_at->format('d M Y, H:i') }}</p>
                     <span class="mt-2 inline-block px-2 py-1 text-xs font-semibold rounded-full 
                         {{ $order->order_status === 'selesai' ? 'bg-green-100 text-green-800' : ($order->order_status === 'dibatalkan' ? 'bg-red-100 text-red-800' : 'bg-yellow-100 text-yellow-800') }}">
-                        {{ ucfirst($order->order_status) }}
+                        {{ ucfirst($order->order_status->value) }}
                     </span>
                 </div>
                 <div class="text-right">

@@ -12,7 +12,6 @@ use Filament\Tables\Table;
 use Illuminate\Contracts\View\View;
 use Filament\Tables\Columns\ImageColumn;
 
-
 class ProductsTable
 {
     public static function configure(Table $table): Table
